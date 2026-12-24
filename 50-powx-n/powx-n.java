@@ -1,33 +1,35 @@
 class Solution {
+
     public double myPow(double x, int n) {
-       double ans = 1.0;
 
-        // Use long to safely handle Integer.MIN_VALUE
-        long N = n;
-        boolean neg = N < 0;
+        // long handles Integer.MIN_VALUE safely
+        long N = Math.abs((long) n);
 
-        // Convert negative exponent to positive
-        if(neg) N = -N;
+        double ans = recursion(x, N);
 
-        while(N > 0) {
-            if(N % 2 == 1) {
-                // Odd exponent: include one x in the answer
-                ans = ans * x;
-                N = N - 1;
-            }
-            else {
-                // Even exponent: square x and halve the exponent
-                x = x * x;
-                N = N / 2;
-            }
+        // x^-n = 1 / x^n
+        return n < 0 ? 1 / ans : ans;
+    }
+
+    public double recursion(double x, long n) {
+
+        // Base case
+        if (n == 0) {
+            return 1;
         }
 
-        // Negative exponent means taking the reciprocal
-        if(neg) {
-            return 1 / ans;
-        }
+        // Reduce problem size by half
+        double temp = recursion(x, n / 2);
 
-        return ans;
-        
+        if (n % 2 == 0) {
+
+            // x^n = x^(n/2) × x^(n/2)
+            return temp * temp;
+
+        } else {
+
+            // x^n = x × x^(n/2) × x^(n/2)
+            return x * temp * temp;
+        }
     }
 }
